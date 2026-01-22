@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your's Diploma - BSPE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 800px;
+            background-color: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .header-line {
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        /* The Gold Star Line */
+        .header-line::before {
+            content: "";
+            display: block;
+            height: 2px;
+            background: orange;
+            width: 90%;
+            margin: 10px auto;
+        }
+
+        .star {
+            color: gold;
+            font-size: 24px;
+            position: relative;
+            top: -22px;
+            background: white;
+            padding: 0 10px;
+        }
+
+        .header-title {
+            background-color: #ffcc80;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .content {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .instruction {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #666;
+            border-radius: 2px;
+        }
+
+        button {
+            padding: 8px 20px;
+            background-color: #337ab7;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #286090;
+        }
+
+        /* Result Section */
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            text-align: left;
+            border-top: 1px solid #eee;
+            display: none;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .result-table td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-line">
+        <span class="star">★</span>
+    </div>
+
+    <div class="header-title">
+        Verify your BSPE Certificate / Diploma
+    </div>
+
+    <div class="content">
+        <p class="instruction">Please enter below your Roll Number to verify</p>
+        
+        <input type="text" id="rollNumber" placeholder="XXXXXX">
+        <button onclick="verifyRoll()">Submit</button>
+
+        <div id="result">
+            </div>
+    </div>
+</div>
+
+<script>
+    function verifyRoll() {
+        const rollInput = document.getElementById('rollNumber').value;
+        const resultDiv = document.getElementById('result');
+        
+        // Data for Kaleem Ullah
+        const validRoll = "38729";
+        
+        if (rollInput === validRoll) {
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = `
+                <h3 style="color: green;">Verification Successful</h3>
+                <table class="result-table">
+                    <tr><td><strong>Name:</strong></td><td>KALEEM ULLAH</td></tr>
+                    <tr><td><strong>Father's Name:</strong></td><td>SHAHID ULLAH</td></tr>
+                    <tr><td><strong>Diploma:</strong></td><td>Mechanical Engineering (3 Year)</td></tr>
+                    <tr><td><strong>Status:</strong></td><td>Pass</td></tr>
+                    <tr><td><strong>Total Marks:</strong></td><td>2850 / 3400</td></tr>
+                </table>
+            `;
+        } else if (rollInput === "") {
+            alert("Please enter a roll number");
+        } else {
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = `<p class="error">No record found for Roll Number: ${rollInput}</p>`;
+        }
+    }
+</script>
+
+</body>
+</html>
